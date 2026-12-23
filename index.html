@@ -1,172 +1,426 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ako's Personal Page</title>
+  <title>Ako Heidari — AI Engineer & Climate Researcher</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-       body {
-      font-family: 'Roboto', Arial, sans-serif;
-      background-color: #f4f4f4;
-      margin: 0;
-      padding: 0;
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #1a202c;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-light: #eff6ff;
+      --tag-bg: #f1f5f9;
+      --tag-text: #334155;
+      --header-bg: #0f172a;
+      --header-text: #f8fafc;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --border: #334155;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #60a5fa;
+        --accent-light: #1e3a5f;
+        --tag-bg: #1e293b;
+        --tag-text: #94a3b8;
+        --header-bg: #020617;
+        --header-text: #f8fafc;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.6;
     }
-    h1, h2, h3 {
-      font-weight: 700;
-      color: #0056b3;
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      background: var(--header-bg);
+      z-index: 100;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
     }
-    p, ul {
-      font-weight: 400;
-      color: #333;
-    }
+    .nav-brand { color: #fff; font-weight: 600; font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a { color: #94a3b8; font-size: 0.875rem; font-weight: 500; }
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+
+    /* Header */
     header {
-      background: #333;
-      color: #fff;
-      padding: 10px 20px;
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 60px 24px 48px;
       text-align: center;
     }
-    section {
+    header h1 { font-size: 2rem; font-weight: 700; margin-bottom: 10px; }
+    header p { color: #94a3b8; font-size: 1.05rem; max-width: 540px; margin: 0 auto 20px; }
+    .header-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .header-links a {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.08);
+      color: #cbd5e1;
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: background 0.15s;
+    }
+    .header-links a:hover { background: rgba(255,255,255,0.14); text-decoration: none; color: #fff; }
+
+    /* Main layout */
+    main { max-width: 860px; margin: 0 auto; padding: 48px 24px 64px; }
+
+    /* Section headings */
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section { margin-bottom: 56px; }
+
+    /* About */
+    .about-text { font-size: 1rem; color: var(--text); max-width: 680px; }
+    .interests { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .interest-tag {
+      background: var(--accent-light);
+      color: var(--accent);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    /* Skills */
+    .skills-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tag {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      padding: 5px 13px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+    }
+
+    /* Project cards */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 600px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      header h1 { font-size: 1.5rem; }
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
       padding: 20px;
-      max-width: 800px;
-      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: box-shadow 0.15s, border-color 0.15s;
     }
-    h1, h2, h3 {
-      color: #0056b3;
+    .project-card:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      border-color: var(--accent);
     }
+    .project-card h3 { font-size: 0.95rem; font-weight: 600; }
+    .project-card h3 a { color: var(--text); }
+    .project-card h3 a:hover { color: var(--accent); text-decoration: none; }
+    .project-card p { font-size: 0.85rem; color: var(--muted); flex: 1; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .project-tag {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      padding: 2px 10px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+    }
+    .project-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 2px 10px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    @media (prefers-color-scheme: dark) {
+      .project-badge { background: #3b2800; color: #fbbf24; }
+    }
+
+    /* Work experience */
+    .work-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-bottom: 14px;
+    }
+    .work-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .work-title { font-size: 0.95rem; font-weight: 600; }
+    .work-company { color: var(--accent); font-size: 0.88rem; font-weight: 500; }
+    .work-date { color: var(--muted); font-size: 0.82rem; }
+    .work-item ul { padding-left: 18px; }
+    .work-item li { font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+
+    /* Contact */
+    .contact-links { display: flex; gap: 12px; flex-wrap: wrap; }
+    .contact-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: border-color 0.15s;
+    }
+    .contact-link:hover { border-color: var(--accent); text-decoration: none; }
+
     footer {
       text-align: center;
-      margin-top: 20px;
-      padding: 10px 20px;
-      background: #333;
-      color: #fff;
-    }
-    a {
-      color: #0056b3;
-      text-decoration: none;
-    }
-    a:hover {
-      text-decoration: underline;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
     }
   </style>
 </head>
 <body>
+
+  <nav>
+    <span class="nav-brand">Ako Heidari</span>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
   <header>
-    <h1>Welcome to My World</h1>
+    <h1>Ako Heidari</h1>
+    <p>AI Engineer · Data Scientist · Climate Researcher<br>Building intelligent systems at the intersection of AI and science.</p>
+    <div class="header-links">
+      <a href="https://github.com/ako1983" target="_blank">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.29-1.552 3.297-1.23 3.297-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+    </div>
   </header>
-  <section>
-    <h2>About Me</h2>
-    <p>Hi! I’m Ako, a Data Scientist, AI enthusiast, and Climate Researcher. I specialize in blending Artificial Intelligence and Climate Science.</p>
 
-    <h3>Interests:</h3>
-    <ul>
-      <li>Fine-tuning Large Language Models (LLMs)</li>
-      <li>Physics-Informed Deep Learning</li>
-      <li>Kolmogorov-Arnold Representation Theorem</li>
-      <li>Chess Enthusiast (Expert Level)</li>
-    </ul>
+  <main>
 
-    <h3>Get in Touch:</h3>
-    <p>
-      Check out my work on <a href="https://github.com/ako1983" target="_blank">GitHub</a>.
-    </p>
-  </section>
+    <section id="about">
+      <div class="section-title">About</div>
+      <p class="about-text">
+        I'm Ako, a Data Scientist and AI Engineer with a focus on multi-agent LLM systems, retrieval-augmented generation, and physics-informed deep learning. I'm passionate about applying AI to real-world science — particularly climate change, geospatial analysis, and Earth observation.
+      </p>
+      <div class="interests">
+        <span class="interest-tag">Multi-Agent LLM Systems</span>
+        <span class="interest-tag">Fine-tuning LLMs</span>
+        <span class="interest-tag">Physics-Informed Deep Learning</span>
+        <span class="interest-tag">Kolmogorov-Arnold Networks</span>
+        <span class="interest-tag">Climate AI</span>
+        <span class="interest-tag">Satellite Imagery</span>
+        <span class="interest-tag">Chess (Expert)</span>
+      </div>
+    </section>
 
-  <section>
-  <h2>Projects</h2>
-  <ul>
-    <li>
-      <a href="https://github.com/ako1983/Ground-Truth" target="_blank">Ground-Truth</a>:
-      An autonomous flood-damage assessment pipeline that produces a structured emergency brief from real satellite, precipitation, terrain, and building data (built for the Valencia DANA flood), and verifies its own output against a rubric.
-    </li>
-    <li>
-      <a href="https://github.com/ako1983/SwarmInspector" target="_blank">SwarmInspector</a>:
-      A multi-agent orchestration and inspection tool built at the WeaveHacks 4 hackathon (June 2026).
-    </li>
-    <li>
-      <a href="https://github.com/ako1983/geoscout" target="_blank">GeoScout</a>:
-      An AI-powered mineral exploration platform combining Sentinel-2 satellite imagery, LangGraph agents, and Claude AI.
-    </li>
-    <li>
-      <a href="https://github.com/ako1983/YC_Next" target="_blank">Enterprise SQL Agent</a>:
-      An AI-native text-to-SQL agent designed for enterprise teams.
-    </li>
-    <li>
-      <a href="https://github.com/ako1983/LLM_research_assistant" target="_blank">LLM Research Assistant</a>:
-      A Retrieval-Augmented Generation (RAG) assistant that retrieves relevant documents and reasons through complex queries to deliver accurate answers.
-    </li>
-    <li>
-      <a href="https://github.com/ako1983/airops_integration_agent" target="_blank">AirOps Integration Agent</a>:
-      A prototype agent that configures integration actions from natural-language requests, built with LangGraph and Claude AI with LangSmith/W&B observability.
-    </li>
-    <li>
-      <a href="https://github.com/ako1983/GPT_1" target="_blank">GPT-1 From Scratch</a>:
-      A step-by-step guide to building GPT-1 from scratch using only NumPy.
-    </li>
-    <li>
-      <a href="https://github.com/ako1983/chat_with_pdf" target="_blank">Chat with PDF</a>:
-      A modular chatbot for interacting with PDF documents using vector search and OpenAI GPT.
-    </li>
-    <li>
-      <a href="https://github.com/ako1983/modular-llm-architecture" target="_blank">Modular LLM Architecture</a>:
-      A multi-agent system exploring the cognitive architecture and design of LLMs for scalable workflows.
-    </li>
-  </ul>
-</section>
+    <section id="skills">
+      <div class="section-title">Tech Stack</div>
+      <div class="skills-grid">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">LangChain</span>
+        <span class="skill-tag">LangGraph</span>
+        <span class="skill-tag">Claude AI</span>
+        <span class="skill-tag">OpenAI</span>
+        <span class="skill-tag">RAG</span>
+        <span class="skill-tag">Fine-tuning</span>
+        <span class="skill-tag">Hugging Face</span>
+        <span class="skill-tag">PyTorch</span>
+        <span class="skill-tag">NumPy</span>
+        <span class="skill-tag">FastAPI</span>
+        <span class="skill-tag">ChromaDB</span>
+        <span class="skill-tag">SQL / Text-to-SQL</span>
+        <span class="skill-tag">Sentinel-2 / Satellite Data</span>
+        <span class="skill-tag">LangSmith</span>
+        <span class="skill-tag">Weights &amp; Biases</span>
+        <span class="skill-tag">DSPy</span>
+        <span class="skill-tag">Jupyter</span>
+      </div>
+    </section>
 
-  <section>
-  <h2>Multi-Agent LLM Framework at NBC</h2>
-  <p>
-    As part of my role at NBC, I worked on designing and implementing a cutting-edge 
-    <strong>multi-agent framework</strong> to leverage <strong>Large Language Models (LLMs)</strong> for handling complex user queries dynamically. 
-    The project aimed to enhance the efficiency and accuracy of conversational agents by orchestrating multiple agents for specialized tasks.
-  </p>
+    <section id="projects">
+      <div class="section-title">Projects</div>
+      <div class="projects-grid">
 
-  <h3>Background</h3>
-  <p>
-    With the rise of LLMs, managing complex workflows with diverse data sources became critical for NBC's data operations. 
-    Traditional single-agent approaches were insufficient for handling multi-step tasks, such as retrieving knowledge, summarizing data, and executing SQL queries.
-  </p>
+        <div class="project-card">
+          <div><span class="project-badge">Latest</span></div>
+          <h3><a href="https://github.com/ako1983/Ground-Truth" target="_blank">Ground-Truth</a></h3>
+          <p>Autonomous flood-damage assessment pipeline that generates a structured emergency brief from real satellite, precipitation, terrain, and building data — built for the Valencia DANA flood, with self-verification against a rubric.</p>
+          <div class="project-tags">
+            <span class="project-tag">Claude AI</span>
+            <span class="project-tag">Satellite Data</span>
+            <span class="project-tag">Agents</span>
+            <span class="project-tag">Python</span>
+          </div>
+        </div>
 
-  <h3>Approach</h3>
-  <ul>
-    <li>
-      Designed a <strong>multi-agent architecture</strong> where each agent was responsible for a specific role, such as knowledge retrieval, SQL execution, or summarization.
-    </li>
-    <li>
-      Leveraged frameworks like <strong>LangChain</strong> and <strong>RAG (Retrieval-Augmented Generation)</strong> for dynamic agent orchestration.
-    </li>
-    <li>
-      Integrated multiple LLMs and APIs to ensure robust responses across varied tasks.
-    </li>
-    <li>
-      Developed fallback mechanisms to handle failures gracefully and improve user experience.
-    </li>
-  </ul>
+        <div class="project-card">
+          <div><span class="project-badge">Hackathon · WeaveHacks 4</span></div>
+          <h3><a href="https://github.com/ako1983/SwarmInspector" target="_blank">SwarmInspector</a></h3>
+          <p>Multi-agent orchestration and inspection tool — built in 24 hours at the WeaveHacks 4 hackathon (June 2026).</p>
+          <div class="project-tags">
+            <span class="project-tag">Multi-Agent</span>
+            <span class="project-tag">Python</span>
+          </div>
+        </div>
 
-  <h3>Key Achievements</h3>
-  <ul>
-    <li>
-      Improved query resolution time by <strong>30%</strong> through task-specific agents.
-    </li>
-    <li>
-      Increased accuracy of responses by integrating fine-tuned retrieval models with the LLM workflow.
-    </li>
-    <li>
-      Successfully deployed the system to support NBC's internal tools, handling thousands of queries daily.
-    </li>
-  </ul>
+        <div class="project-card">
+          <h3><a href="https://github.com/ako1983/geoscout" target="_blank">GeoScout</a></h3>
+          <p>AI-powered mineral exploration platform combining Sentinel-2 satellite imagery, LangGraph agents, and Claude AI to identify and rank geological targets.</p>
+          <div class="project-tags">
+            <span class="project-tag">LangGraph</span>
+            <span class="project-tag">Claude AI</span>
+            <span class="project-tag">Sentinel-2</span>
+            <span class="project-tag">Geospatial</span>
+          </div>
+        </div>
 
-  <h3>Takeaways</h3>
-  <p>
-    This project underscored the importance of modularity and collaboration between agents in scaling AI systems. 
-    Future iterations will explore enhanced agent communication and self-learning mechanisms.
-  </p>
-</section>
+        <div class="project-card">
+          <h3><a href="https://github.com/ako1983/YC_Next" target="_blank">Enterprise SQL Agent</a></h3>
+          <p>AI-native text-to-SQL agent designed for enterprise teams — translates natural language into accurate SQL queries against business databases.</p>
+          <div class="project-tags">
+            <span class="project-tag">Text-to-SQL</span>
+            <span class="project-tag">LLM Agents</span>
+            <span class="project-tag">Python</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <h3><a href="https://github.com/ako1983/LLM_research_assistant" target="_blank">LLM Research Assistant</a></h3>
+          <p>RAG-based assistant that retrieves relevant documents and reasons through complex multi-step queries using LangGraph, DSPy, and ChromaDB.</p>
+          <div class="project-tags">
+            <span class="project-tag">RAG</span>
+            <span class="project-tag">LangGraph</span>
+            <span class="project-tag">DSPy</span>
+            <span class="project-tag">ChromaDB</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <h3><a href="https://github.com/ako1983/airops_integration_agent" target="_blank">AirOps Integration Agent</a></h3>
+          <p>Prototype agent that configures integration actions from natural-language requests, with observability through LangSmith and Weights &amp; Biases.</p>
+          <div class="project-tags">
+            <span class="project-tag">LangGraph</span>
+            <span class="project-tag">Claude AI</span>
+            <span class="project-tag">LangSmith</span>
+            <span class="project-tag">W&amp;B</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <h3><a href="https://github.com/ako1983/modular-llm-architecture" target="_blank">Modular LLM Architecture</a></h3>
+          <p>Exploration of multi-agent cognitive architecture design — specialized agents for knowledge retrieval, SQL execution, and summarization in a unified workflow.</p>
+          <div class="project-tags">
+            <span class="project-tag">Multi-Agent</span>
+            <span class="project-tag">LangChain</span>
+            <span class="project-tag">Text-to-SQL</span>
+            <span class="project-tag">RAG</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <h3><a href="https://github.com/ako1983/GPT_1" target="_blank">GPT-1 From Scratch</a></h3>
+          <p>Step-by-step implementation of GPT-1 built entirely with NumPy — a deep educational dive into transformer architecture fundamentals.</p>
+          <div class="project-tags">
+            <span class="project-tag">Transformers</span>
+            <span class="project-tag">NumPy</span>
+            <span class="project-tag">Deep Learning</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <h3><a href="https://github.com/ako1983/chat_with_pdf" target="_blank">Chat with PDF</a></h3>
+          <p>Modular chatbot for querying PDF documents using vector search and OpenAI GPT — supports multi-document retrieval and conversational follow-ups.</p>
+          <div class="project-tags">
+            <span class="project-tag">RAG</span>
+            <span class="project-tag">Vector Search</span>
+            <span class="project-tag">OpenAI</span>
+            <span class="project-tag">Python</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-title">Experience</div>
+
+      <div class="work-item">
+        <div class="work-header">
+          <div>
+            <div class="work-title">Senior AI / Data Engineer</div>
+            <div class="work-company">NBC Universal</div>
+          </div>
+          <div class="work-date">2023 – Present</div>
+        </div>
+        <ul>
+          <li>Designed and deployed a multi-agent LLM framework handling thousands of internal queries daily using LangChain and RAG.</li>
+          <li>Improved query resolution time by <strong>30%</strong> through task-specific agent specialization (retrieval, SQL, summarization).</li>
+          <li>Integrated fine-tuned retrieval models with LLM workflows to increase response accuracy.</li>
+          <li>Built fallback mechanisms and observability tooling for production reliability.</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <section id="contact">
+      <div class="section-title">Contact</div>
+      <div class="contact-links">
+        <a href="https://github.com/ako1983" target="_blank" class="contact-link">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.29-1.552 3.297-1.23 3.297-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </section>
+
+  </main>
 
   <footer>
-    <p>© 2025 Ako's Personal Page</p>
+    <p>© 2026 Ako Heidari</p>
   </footer>
+
 </body>
 </html>
