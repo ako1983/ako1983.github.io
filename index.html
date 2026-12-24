@@ -64,7 +64,7 @@
 
     /* Header */
     header {
-      background: var(--header-bg);
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #083344 100%);
       color: var(--header-text);
       padding: 60px 24px 48px;
       text-align: center;
@@ -97,8 +97,22 @@
       letter-spacing: 0.08em;
       margin-bottom: 20px;
       padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 2px solid var(--border);
     }
+
+    /* Per-section accent colors */
+    #about    .section-title { border-bottom-color: #3b82f6; color: #3b82f6; }
+    #skills   .section-title { border-bottom-color: #10b981; color: #10b981; }
+    #projects .section-title { border-bottom-color: #0ea5e9; color: #0ea5e9; }
+    #experience .section-title { border-bottom-color: #6366f1; color: #6366f1; }
+    #research .section-title { border-bottom-color: #8b5cf6; color: #8b5cf6; }
+    #chess    .section-title { border-bottom-color: #f59e0b; color: #f59e0b; }
+    #contact  .section-title { border-bottom-color: #64748b; }
+
+    /* Colored left borders on work items per section */
+    #experience .work-item { border-left: 3px solid #6366f1; }
+    #research   .work-item { border-left: 3px solid #8b5cf6; }
+    #chess      .work-item { border-left: 3px solid #f59e0b; }
 
     section { margin-bottom: 56px; }
 
@@ -112,6 +126,7 @@
       border-radius: 20px;
       font-size: 0.82rem;
       font-weight: 500;
+      border: 1px solid rgba(37,99,235,0.2);
     }
 
     /* Skills */
@@ -139,16 +154,17 @@
     .project-card {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-top: 3px solid #0ea5e9;
       border-radius: 10px;
       padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      transition: box-shadow 0.15s, border-color 0.15s;
+      transition: box-shadow 0.15s, border-color 0.15s, transform 0.15s;
     }
     .project-card:hover {
-      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-      border-color: var(--accent);
+      box-shadow: 0 6px 20px rgba(14,165,233,0.15);
+      transform: translateY(-2px);
     }
     .project-card h3 { font-size: 0.95rem; font-weight: 600; }
     .project-card h3 a { color: var(--text); }
